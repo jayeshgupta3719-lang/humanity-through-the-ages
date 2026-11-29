@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171610">
+<title>Humanity: Through the Ages</title>
+
+<style>
+:root {
+  --bg: #171610;
+  --panel: #242117;
+  --panel-light: #302a1d;
+  --gold: #e5b75c;
+  --gold-light: #ffe0a0;
+  --text: #f3ead7;
+  --muted: #a99c82;
+  --border: #51432b;
+  --green: #a9c58a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #40351d 0%, #211d14 40%, #12110d 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.app {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px 14px 35px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.logo {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.era-badge {
+  background: #292315;
+  border: 1px solid var(--border);
+  color: var(--gold-light);
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* RESOURCE CARDS */
+
+.resources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.resource-card {
+  background: linear-gradient(145deg, #30291c, #201d15);
+  border: 1px solid #4b3c26;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.resource-label {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resource-value {
+  font-size: 25px;
+  font-weight: 800;
+  margin-top: 5px;
+  letter-spacing: -1px;
+}
+
+.resource-rate {
+  color: var(--green);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* PROGRESSION */
+
+.progress-card {
+  background: #1c1a14;
+  border: 1px solid #403522;
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 15px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.progress-bar {
+  height: 7px;
+  background: #3a3020;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #a96b2c, #f2cf7c);
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+/* WORLD / TAP AREA */
+
+.world {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid #67502d;
+
+  background:
+    radial-gradient(circle at 50% 40%, #6a512c 0%, #45351e 25%, #292116 58%, #1b1812 100%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.world::before {
+  content: "";
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border: 1px solid #d4a65335;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.world::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px dashed #d4a65325;
+  border-radius: 50%;
+  animation: rotate 70s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.planet {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 30% 25%, #c6ae75 0%, #8b7546 30%, #4e432c 65%, #201b12 100%);
+
+  box-shadow:
+    inset -25px -25px 35px #100e0b,
+    0 0 55px #d69b3830;
+
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+
+.world:active .planet {
+  transform: scale(0.97);
+}
+
+.planet-detail {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(ellipse at 65% 35%, transparent 0 25%, #51432d45 26% 29%, transparent 30%),
+    radial-gradient(ellipse at 35% 65%, transparent 0 15%, #33291c55 16% 22%, transparent 23%);
+
+  pointer-events: none;
+}
+
+.core {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      #fff8d7 0 8%,
+      #ffe18a 20%,
+      #e7a34b 43%,
+      #a95b2b70 68%,
+      transparent 75%);
+
+  filter: drop-shadow(0 0 18px #ffca6b);
+  animation: pulse 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 30px #ffd27a);
+  }
+}
+
+.world-text {
+  position: absolute;
+  bottom: 20px;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.world-hint {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+}
+
+.world-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* FLOATING TAP TEXT */
+
+.float-text {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+
+  color: #ffe5a0;
+  font-size: 20px;
+  font-weight: 900;
+
+  text-shadow: 0 2px 12px #000;
+  white-space: nowrap;
+
+  animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.7);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -75px) scale(1.15);
+  }
+}
+
+/* SECTIONS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 22px 2px 12px;
+}
+
+.section-heading h2 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin: 0;
+}
+
+.section-heading span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* UPGRADES */
+
+.upgrades {
+  display: grid;
+  gap: 10px;
+}
+
+.upgrade {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: linear-gradient(110deg, #30291c, #201d15);
+  border: 1px solid #4b3c26;
+  border-radius: 15px;
+
+  padding: 13px;
+  text-align: left;
+
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.upgrade:active {
+  transform: scale(0.985);
+}
+
+.upgrade:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.upgrade-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+
+  background: #42321c;
+  border: 1px solid #60492a;
+
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.upgrade-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.upgrade-info strong {
+  font-size: 13px;
+  display: block;
+}
+
+.upgrade-info small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  display: block;
+  margin-top: 4px;
+}
+
+.upgrade-cost {
+  text-align: right;
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.upgrade-cost small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  margin: 20px 0 12px;
+}
+
+.tab {
+  flex: 1;
+  padding: 11px 5px;
+
+  background: #211e16;
+  border: 1px solid #443724;
+  border-radius: 11px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tab.active {
+  color: var(--gold-light);
+  background: #382b19;
+  border-color: #9a743d;
+}
+
+.panel {
+  display: none;
+  background: #211e16;
+  border: 1px solid #443724;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.panel.active {
+  display: block;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #393020;
+}
+
+.timeline-item:last-child {
+  border-bottom: none;
+}
+
+.timeline-date {
+  width: 75px;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.timeline-item strong {
+  font-size: 12px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: 1px solid #393020;
+}
+
+.achievement:last-child {
+  border-bottom: none;
+}
+
+.achievement-icon {
+  font-size: 22px;
+}
+
+.achievement-text strong {
+  font-size: 12px;
+}
+
+.achievement-text small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* FOOTER */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  color: #84765e;
+  font-size: 10px;
+}
+
+.reset-button {
+  background: transparent;
+  border: none;
+  color: #b19770;
+  font-size: 10px;
+  text-decoration: underline;
+  padding: 6px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: #382b19;
+  border: 1px solid #92703c;
+  color: var(--gold-light);
+
+  padding: 11px 17px;
+  border-radius: 25px;
+
+  font-size: 12px;
+  z-index: 20;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* DESKTOP */
+
+@media (min-width: 560px) {
+  .world {
+    height: 370px;
+  }
+
+  .upgrades {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .upgrade {
+    min-height: 95px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">HUMANITY</div>
+    <div class="tagline">THROUGH THE AGES · CIVILISATION CLICKER</div>
+  </div>
+
+  <div class="era-badge" id="eraBadge">NEOLITHIC</div>
+</header>
+
+<!-- RESOURCES -->
+
+<div class="resources">
+
+  <div class="resource-card">
+    <div class="resource-label">Civilisation Points</div>
+    <div class="resource-value" id="points">0</div>
+    <div class="resource-rate" id="rate">+0 / second</div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-label">Population</div>
+    <div class="resource-value" id="population">12</div>
+    <div class="resource-rate" id="populationText">A tiny beginning</div>
+  </div>
+
+</div>
+
+<!-- ERA PROGRESS -->
+
+<div class="progress-card">
+
+  <div class="progress-top">
+    <span id="progressLabel">First settlement</span>
+    <span id="progressNumbers">0 / 100 CP</span>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+</div>
+
+<!-- TAP WORLD -->
+
+<div class="world" id="world">
+
+  <div class="planet">
+    <div class="planet-detail"></div>
+  </div>
+
+  <div class="core"></div>
+
+  <div class="world-text">
+    <div class="world-hint">TAP ANYWHERE ON THE WORLD</div>
+    <div class="world-title" id="worldTitle">A New Beginning</div>
+  </div>
+
+</div>
+
+<!-- UPGRADES -->
+
+<div class="section-heading">
+  <h2>Build Your Civilisation</h2>
+  <span>Tap · Grow · Discover</span>
+</div>
+
+<div class="upgrades" id="upgrades"></div>
+
+<!-- TABS -->
+
+<div class="tabs">
+
+  <button class="tab active" data-tab="history">History</button>
+  <button class="tab" data-tab="discoveries">Discoveries</button>
+  <button class="tab" data-tab="achievements">Achievements</button>
+
+</div>
+
+<div class="panel active" id="history"></div>
+<div class="panel" id="discoveries"></div>
+<div class="panel" id="achievements"></div>
+
+<div class="footer">
+  <span>Progress saves on this device</span>
+  <button class="reset-button" id="reset">Reset civilisation</button>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================================
+   HUMANITY: THROUGH THE AGES
+   Complete first playable version
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const format = number =>
+  Math.floor(number).toLocaleString("en-IN");
+
+
+/* =========================================
+   HISTORICAL ERAS
+========================================= */
+
+const eras = [
+
+  {
+    name: "NEOLITHIC",
+    title: "A New Beginning",
+    label: "First settlement",
+    need: 100,
+    date: "6000 BCE",
+    description:
+      "Small communities begin settling, farming, and building a shared future."
+  },
+
+  {
+    name: "EARLY SETTLEMENTS",
+    title: "The First Village",
+    label: "Permanent settlement",
+    need: 500,
+    date: "5000 BCE",
+    description:
+      "Homes, stored food, and cooperation turn a camp into a lasting village."
+  },
+
+  {
+    name: "BRONZE AGE",
+    title: "The Age of Metal",
+    label: "Bronze Age",
+    need: 1800,
+    date: "3300 BCE",
+    description:
+      "Metalworking, trade routes, and organised cities reshape human life."
+  },
+
+  {
+    name: "ANCIENT WORLD",
+    title: "Cities of Antiquity",
+    label: "Ancient civilisation",
+    need: 6000,
+    date: "3000 BCE",
+    description:
+      "Writing, laws, monuments, and kingdoms emerge across the world."
+  },
+
+  {
+    name: "CLASSICAL AGE",
+    title: "The Classical Age",
+    label: "Classical age",
+    need: 18000,
+    date: "800 BCE",
+    description:
+      "Ideas, empires, and long-distance exchange connect societies."
+  },
+
+  {
+    name: "MEDIEVAL AGE",
+    title: "A World of Kingdoms",
+    label: "Medieval age",
+    need: 60000,
+    date: "500 CE",
+    description:
+      "Kingdoms, dynasties, trade, and scholarship shape new societies."
+  },
+
+  {
+    name: "EARLY MODERN",
+    title: "The Age of Exploration",
+    label: "Early modern age",
+    need: 200000,
+    date: "1500 CE",
+    description:
+      "New routes, scientific ideas, and global connections transform history."
+  },
+
+  {
+    name: "INDUSTRIAL AGE",
+    title: "The Industrial Revolution",
+    label: "Industrial age",
+    need: 750000,
+    date: "1760 CE",
+    description:
+      "Machines, factories, and new technologies change everyday life."
+  },
+
+  {
+    name: "MODERN AGE",
+    title: "The Modern World",
+    label: "Modern age",
+    need: 2500000,
+    date: "1900 CE",
+    description:
+      "Humanity enters an era of rapid scientific and technological progress."
+  },
+
+  {
+    name: "DIGITAL AGE",
+    title: "The Digital Revolution",
+    label: "Digital age",
+    need: 10000000,
+    date: "1970 CE",
+    description:
+      "Computers and global networks connect people across the planet."
+  }
+
+];
+
+
+/* =========================================
+   UPGRADES
+========================================= */
+
+const upgrades = [
+
+  {
+    id: "gatherers",
+    name: "Gatherers",
+    icon: "🪵",
+    description: "Collect food and useful materials.",
+    baseCost: 15,
+    production: 1,
+    population: 3
+  },
+
+  {
+    id: "farming",
+    name: "Early Farming",
+    icon: "🌾",
+    description: "Cultivated fields increase your economy.",
+    baseCost: 80,
+    multiplier: 2,
+    population: 8,
+    unlock: 35
+  },
+
+  {
+    id: "stoneTools",
+    name: "Stone Tools",
+    icon: "🪨",
+    description: "Better tools improve worker productivity.",
+    baseCost: 160,
+    multiplier: 1.5,
+    population: 5,
+    unlock: 100
+  },
+
+  {
+    id: "pottery",
+    name: "Pottery",
+    icon: "🏺",
+    description: "Store surplus and support more people.",
+    baseCost: 420,
+    production: 8,
+    population: 15,
+    unlock: 250
+  },
+
+  {
+    id: "trade",
+    name: "Trade Routes",
+    icon: "🛤️",
+    description: "Exchange goods with neighbouring communities.",
+    baseCost: 900,
+    production: 18,
+    population: 25,
+    unlock: 650
+  },
+
+  {
+    id: "irrigation",
+    name: "Irrigation",
+    icon: "💧",
+    description: "Bring water to fields and improve harvests.",
+    baseCost: 1800,
+    production: 40,
+    population: 45,
+    unlock: 1400
+  },
+
+  {
+    id: "bronze",
+    name: "Bronze Working",
+    icon: "⚒️",
+    description: "Metal tools boost production.",
+    baseCost: 5000,
+    production: 100,
+    population: 100,
+    unlock: 4000
+  },
+
+  {
+    id: "writing",
+    name: "Writing System",
+    icon: "📜",
+    description: "Record knowledge and organise society.",
+    baseCost: 15000,
+    production: 300,
+    population: 200,
+    unlock: 12000
+  }
+
+];
+
+
+/* =========================================
+   DISCOVERIES
+========================================= */
+
+const discoveries = [
+
+  {
+    id: "fire",
+    name: "Controlled Fire",
+    icon: "🔥",
+    at: 25,
+    description:
+      "Fire brings warmth, protection, and new ways to prepare food."
+  },
+
+  {
+    id: "farming",
+    name: "Farming",
+    icon: "🌾",
+    at: 100,
+    description:
+      "Cultivation changes how communities live and grow."
+  },
+
+  {
+    id: "settlements",
+    name: "Permanent Homes",
+    icon: "🏠",
+    at: 500,
+    description:
+      "A settled life creates room for specialised work."
+  },
+
+  {
+    id: "metal",
+    name: "Metalworking",
+    icon: "⚒️",
+    at: 1800,
+    description:
+      "New materials open the door to stronger tools."
+  },
+
+  {
+    id: "writing",
+    name: "Writing",
+    icon: "📜",
+    at: 6000,
+    description:
+      "Human knowledge can now be recorded and preserved."
+  }
+
+];
+
+
+/* =========================================
+   ACHIEVEMENTS
+========================================= */
+
+const achievements = [
+
+  {
+    id: "first100",
+    name: "First Footsteps",
+    icon: "👣",
+    description: "Earn 100 civilisation points.",
+    condition: () => game.cp >= 100
+  },
+
+  {
+    id: "builder",
+    name: "Village Builder",
+    icon: "🛖",
+    description: "Own five upgrades.",
+    condition: () => totalUpgrades() >= 5
+  },
+
+  {
+    id: "population",
+    name: "Growing People",
+    icon: "👥",
+    description: "Reach 100 population.",
+    condition: () => game.population >= 100
+  },
+
+  {
+    id: "wealth",
+    name: "A Growing Society",
+    icon: "🏛️",
+    description: "Earn 10,000 civilisation points.",
+    condition: () => game.totalEarned >= 10000
+  }
+
+];
+
+
+/* =========================================
+   GAME STATE
+========================================= */
+
+const SAVE_KEY = "humanity_save_v1";
+
+let game = {
+  cp: 0,
+  population: 12,
+  totalEarned: 0,
+  owned: {},
+  multiplier: 1,
+  discoveries: [],
+  achievements: [],
+  era: 0
+};
+
+
+/* =========================================
+   LOAD SAVE
+========================================= */
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem(SAVE_KEY)
+  );
+
+  if (saved && typeof saved.cp === "number") {
+    game = { ...game, ...saved };
+  }
+
+} catch (error) {
+  console.log("Save could not be loaded.");
+}
+
+
+/* =========================================
+   GAME CALCULATIONS
+========================================= */
+
+function totalUpgrades() {
+
+  return Object.values(game.owned)
+    .reduce((sum, amount) => sum + amount, 0);
+
+}
+
+
+function getUpgradeCost(upgrade) {
+
+  const amount = game.owned[upgrade.id] || 0;
+
+  return Math.floor(
+    upgrade.baseCost * Math.pow(1.65, amount)
+  );
+
+}
+
+
+function getProduction() {
+
+  let production = 0;
+
+  upgrades.forEach(upgrade => {
+
+    const amount = game.owned[upgrade.id] || 0;
+
+    production +=
+      (upgrade.production || 0) * amount;
+
+  });
+
+  return production * game.multiplier;
+
+}
+
+
+function getCurrentEra() {
+
+  let index = 0;
+
+  for (let i = 0; i < eras.length; i++) {
+
+    if (game.cp >= eras[i].need) {
+      index = i;
+    }
+
+  }
+
+  game.era = index;
+
+  return eras[index];
+
+}
+
+
+/* =========================================
+   SAVE GAME
+========================================= */
+
+function saveGame() {
+
+  try {
+
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(game)
+    );
+
+  } catch (error) {
+
+    console.log("Could not save progress.");
+
+  }
+
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast = $("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  }, 2000);
+
+}
+
+
+/* =========================================
+   FLOATING TAP ANIMATION
+========================================= */
+
+function createFloatingText(x, y, amount) {
+
+  const world = $("world");
+
+  const text = document.createElement("div");
+
+  text.className = "float-text";
+  text.textContent = "+" + format(amount) + " CP";
+
+  text.style.left = x + "px";
+  text.style.top = y + "px";
+
+  world.appendChild(text);
+
+  setTimeout(() => {
+
+    text.remove();
+
+  }, 850);
+
+}
+
+
+/* =========================================
+   ADD CIVILISATION POINTS
+========================================= */
+
+function addCP(amount) {
+
+  game.cp += amount;
+  game.totalEarned += amount;
+
+  checkDiscoveries();
+  checkAchievements();
+
+  renderGame();
+  saveGame();
+
+}
+
+
+/* =========================================
+   TAP POWER
+========================================= */
+
+function getTapPower() {
+
+  const stoneTools = game.owned.stoneTools || 0;
+
+  return Math.floor(
+    (1 + stoneTools) * game.multiplier
+  );
+
+}
+
+
+/* =========================================
+   BUY UPGRADES
+========================================= */
+
+function buyUpgrade(id) {
+
+  const upgrade = upgrades.find(item => item.id === id);
+
+  if (!upgrade) return;
+
+  const cost = getUpgradeCost(upgrade);
+
+  if (game.cp < cost) {
+    showToast("Not enough Civilisation Points!");
+    return;
+  }
+
+  game.cp -= cost;
+
+  game.owned[id] = (game.owned[id] || 0) + 1;
+
+  if (upgrade.population) {
+    game.population += upgrade.population;
+  }
+
+  if (upgrade.multiplier) {
+    game.multiplier *= upgrade.multiplier;
+  }
+
+  showToast(upgrade.name + " established!");
+
+  checkDiscoveries();
+  checkAchievements();
+
+  renderGame();
+  saveGame();
+
+}
+
+
+/* =========================================
+   CHECK DISCOVERIES
+========================================= */
+
+function checkDiscoveries() {
+
+  discoveries.forEach(discovery => {
+
+    if (
+      game.totalEarned >= discovery.at &&
+      !game.discoveries.includes(discovery.id)
+    ) {
+
+      game.discoveries.push(discovery.id);
+
+      showToast("Discovery unlocked: " + discovery.name);
+
+    }
+
+  });
+
+}
+
+
+/* =========================================
+   CHECK ACHIEVEMENTS
+========================================= */
+
+function checkAchievements() {
+
+  achievements.forEach(achievement => {
+
+    if (
+      achievement.condition() &&
+      !game.achievements.includes(achievement.id)
+    ) {
+
+      game.achievements.push(achievement.id);
+
+      showToast("Achievement unlocked: " + achievement.name);
+
+    }
+
+  });
+
+}
+
+
+/* =========================================
+   RENDER UPGRADES
+========================================= */
+
+function renderUpgrades() {
+
+  const container = $("upgrades");
+
+  container.innerHTML = "";
+
+  upgrades.forEach(upgrade => {
+
+    const amount = game.owned[upgrade.id] || 0;
+    const cost = getUpgradeCost(upgrade);
+
+    const unlocked =
+      !upgrade.unlock || game.totalEarned >= upgrade.unlock;
+
+    const affordable = game.cp >= cost;
+
+    if (!unlocked) {
+
+      const locked = document.createElement("div");
+
+      locked.className = "upgrade";
+      locked.style.opacity = "0.35";
+      locked.style.cursor = "not-allowed";
+
+      locked.innerHTML = `
+        <div class="upgrade-icon">🔒</div>
+
+        <div class="upgrade-info">
+          <strong>${upgrade.name}</strong>
+          <small>Unlock at ${format(upgrade.unlock)} CP</small>
+        </div>
+
+        <div class="upgrade-cost">
+          LOCKED
+        </div>
+      `;
+
+      container.appendChild(locked);
+
+      return;
+
+    }
+
+    const button = document.createElement("button");
+
+    button.className = "upgrade";
+    button.dataset.upgrade = upgrade.id;
+    button.disabled = !affordable;
+
+    let effectText = "";
+
+    if (upgrade.production) {
+      effectText = "+" + format(upgrade.production) + " CP/sec";
+    } else if (upgrade.multiplier) {
+      effectText = "Production ×" + upgrade.multiplier;
+    }
+
+    button.innerHTML = `
+      <div class="upgrade-icon">
+        ${upgrade.icon}
+      </div>
+
+      <div class="upgrade-info">
+        <strong>${upgrade.name} <span style="color:#b9a47b">×${amount}</span></strong>
+
+        <small>
+          ${upgrade.description}
+          ${effectText ? "<br>" + effectText : ""}
+        </small>
+      </div>
+
+      <div class="upgrade-cost">
+        ${format(cost)} CP
+        <small>Purchase</small>
+      </div>
+    `;
+
+    container.appendChild(button);
+
+  });
+
+}
+
+
+/* =========================================
+   RENDER HISTORY
+========================================= */
+
+function renderHistory() {
+
+  const container = $("history");
+
+  container.innerHTML = "";
+
+  eras.forEach((era, index) => {
+
+    const unlocked = game.cp >= era.need;
+
+    const item = document.createElement("div");
+
+    item.className = "timeline-item";
+
+    item.innerHTML = `
+      <div class="timeline-date">
+        ${era.date}
+      </div>
+
+      <div>
+        <strong>
+          ${unlocked ? "✓ " : "🔒 "}
+          ${era.title}
+        </strong>
+
+        <p>${era.description}</p>
+      </div>
+    `;
+
+    if (!unlocked) {
+      item.style.opacity = "0.45";
+    }
+
+    container.appendChild(item);
+
+  });
+
+}
+
+
+/* =========================================
+   RENDER DISCOVERIES
+========================================= */
+
+function renderDiscoveries() {
+
+  const container = $("discoveries");
+
+  container.innerHTML = "";
+
+  discoveries.forEach(discovery => {
+
+    const unlocked =
+      game.discoveries.includes(discovery.id);
+
+    const item = document.createElement("div");
+
+    item.className = "achievement";
+
+    item.innerHTML = `
+      <div class="achievement-icon">
+        ${unlocked ? discovery.icon : "🔒"}
+      </div>
+
+      <div class="achievement-text">
+        <strong>
+          ${unlocked ? discovery.name : "Unknown Discovery"}
+        </strong>
+
+        <small>
+          ${
+            unlocked
+              ? discovery.description
+              : "Discover at " + format(discovery.at) + " CP"
+          }
+        </small>
+      </div>
+    `;
+
+    if (!unlocked) {
+      item.style.opacity = "0.45";
+    }
+
+    container.appendChild(item);
+
+  });
+
+}
+
+
+/* =========================================
+   RENDER ACHIEVEMENTS
+========================================= */
+
+function renderAchievements() {
+
+  const container = $("achievements");
+
+  container.innerHTML = "";
+
+  achievements.forEach(achievement => {
+
+    const unlocked =
+      game.achievements.includes(achievement.id);
+
+    const item = document.createElement("div");
+
+    item.className = "achievement";
+
+    item.innerHTML = `
+      <div class="achievement-icon">
+        ${unlocked ? achievement.icon : "🔒"}
+      </div>
+
+      <div class="achievement-text">
+        <strong>
+          ${achievement.name}
+        </strong>
+
+        <small>
+          ${
+            unlocked
+              ? "Achievement unlocked!"
+              : achievement.description
+          }
+        </small>
+      </div>
+    `;
+
+    if (!unlocked) {
+      item.style.opacity = "0.45";
+    }
+
+    container.appendChild(item);
+
+  });
+
+}
+
+
+/* =========================================
+   RENDER ENTIRE GAME
+========================================= */
+
+function renderGame() {
+
+  const era = getCurrentEra();
+
+  $("points").textContent = format(game.cp);
+
+  $("population").textContent =
+    format(game.population);
+
+  $("rate").textContent =
+    "+" + format(getProduction()) + " / second";
+
+  $("eraBadge").textContent = era.name;
+
+  $("worldTitle").textContent = era.title;
+
+  $("progressLabel").textContent = era.label;
+
+  const currentNeed = era.need;
+
+  const nextEra = eras[game.era + 1];
+
+  if (nextEra) {
+
+    const nextNeed = nextEra.need;
+
+    const progress =
+      ((game.cp - currentNeed) /
+      (nextNeed - currentNeed)) * 100;
+
+    $("progressFill").style.width =
+      Math.max(0, Math.min(100, progress)) + "%";
+
+    $("progressNumbers").textContent =
+      format(game.cp) + " / " + format(nextNeed) + " CP";
+
+  } else {
+
+    $("progressFill").style.width = "100%";
+
+    $("progressNumbers").textContent =
+      "Humanity has reached the Digital Age";
+
+  }
+
+  if (game.population < 50) {
+
+    $("populationText").textContent =
+      "A tiny beginning";
+
+  } else if (game.population < 500) {
+
+    $("populationText").textContent =
+      "A growing settlement";
+
+  } else if (game.population < 5000) {
+
+    $("populationText").textContent =
+      "A thriving society";
+
+  } else {
+
+    $("populationText").textContent =
+      "A vast civilisation";
+
+  }
+
+  renderUpgrades();
+  renderHistory();
+  renderDiscoveries();
+  renderAchievements();
+
+}
+
+
+/* =========================================
+   TAP THE WORLD
+========================================= */
+
+$("world").addEventListener("pointerdown", event => {
+
+  const amount = getTapPower();
+
+  addCP(amount);
+
+  const rect = $("world").getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  createFloatingText(x, y, amount);
+
+});
+
+
+/* =========================================
+   UPGRADE BUTTON EVENTS
+========================================= */
+
+$("upgrades").addEventListener("click", event => {
+
+  const button = event.target.closest("[data-upgrade]");
+
+  if (!button) return;
+
+  buyUpgrade(button.dataset.upgrade);
+
+});
+
+
+/* =========================================
+   TAB NAVIGATION
+========================================= */
+
+document.querySelectorAll(".tab").forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    document.querySelectorAll(".tab").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    document.querySelectorAll(".panel").forEach(panel => {
+      panel.classList.remove("active");
+    });
+
+    tab.classList.add("active");
+
+    const panel = $(tab.dataset.tab);
+
+    if (panel) {
+      panel.classList.add("active");
+    }
+
+  });
+
+});
+
+
+/* =========================================
+   RESET CIVILISATION
+========================================= */
+
+$("reset").addEventListener("click", () => {
+
+  const confirmed = confirm(
+    "Reset your civilisation? All progress will be lost."
+  );
+
+  if (!confirmed) return;
+
+  game = {
+    cp: 0,
+    population: 12,
+    totalEarned: 0,
+    owned: {},
+    multiplier: 1,
+    discoveries: [],
+    achievements: [],
+    era: 0
+  };
+
+  saveGame();
+  renderGame();
+
+  showToast("A new civilisation begins!");
+
+});
+
+
+/* =========================================
+   PASSIVE PRODUCTION
+========================================= */
+
+setInterval(() => {
+
+  const production = getProduction();
+
+  if (production > 0) {
+    addCP(production);
+  }
+
+}, 1000);
+
+
+/* =========================================
+   INITIALISE GAME
+========================================= */
+
+checkDiscoveries();
+checkAchievements();
+
+renderGame();
+
+saveGame();
+
+
+/* =========================================
+   END OF GAME
+========================================= */
+
+</script>
+
+</body>
+</html>
